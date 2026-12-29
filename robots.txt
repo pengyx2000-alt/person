@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pengyx2000-alt.github.io/person/sitemap.xml
