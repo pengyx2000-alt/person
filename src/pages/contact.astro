@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { EMAIL, X_HANDLE, X_URL, withBase } from '../lib/site';
+---
+
+<BaseLayout
+  title="联系｜Showstopper"
+  description="联系 Showstopper：邮箱 pengyx2000@gmail.com，X 账号 @ekkosilly。网站地址尚未发布，仍待填写。"
+>
+  <article class="prose">
+    <h1>联系</h1>
+    <p class="lead">如果你想交流 GEO，或一起做一个案例，可以通过邮箱或 X 找到我。</p>
+
+    <h2>邮箱</h2>
+    <p class="contact-line"><a href={`mailto:${EMAIL}`}>{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</a></p>
+
+    <h2>X 账号</h2>
+    <ul class="plain-list">
+      <li>账号名：<a href={X_URL}>{X_HANDLE}</a></li>
+      <li>主页链接：<a href={X_URL}>https://x.com/<wbr />ekkosilly</a></li>
+    </ul>
+
+    <h2>网站地址</h2>
+    <p>正式网站地址：<Placeholder /></p>
+
+    <h2>联系前可以先看</h2>
+    <p>
+      如果你想先了解我在做什么，可以阅读
+      <a href={withBase('/about/')}>关于我</a>、
+      <a href={withBase('/process/')}>企业 GEO 服务流程</a> 和
+      <a href={withBase('/cases/')}>案例</a>。
+    </p>
+  </article>
+</BaseLayout>

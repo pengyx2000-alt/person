@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '案例三：国内高客单知识服务 / B2B 咨询 —— 撬动豆包、Kimi 与 DeepSeek',
+  author: { '@type': 'Person', name: AUTHOR },
+  inLanguage: 'zh-Hans',
+  description: '服务案例：国内企业财税合规咨询，记录内容清理、信源矩阵和 45 天前后指标。',
+};
+---
+
+<BaseLayout
+  title="服务案例三：国内高客单知识服务 / B2B 咨询｜Showstopper"
+  description="服务案例：国内企业财税合规咨询。记录白皮书与 FAQ 信源建设，以及豆包、Kimi、DeepSeek 在 45 天前后的推荐率和线索变化。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>案例三：国内高客单知识服务 / B2B 咨询 —— 撬动豆包、Kimi 与 DeepSeek</h1>
+    <p class="meta"><span>作者：{AUTHOR}</span></p>
+
+    <ul class="plain-list">
+      <li>业务背景：主打企业财税合规咨询，过去依赖抖音投流获客，线索成本飙升且精准度下降。</li>
+      <li>
+        核心动作：
+        <ol class="steps">
+          <li>清理低质软文噪声：下架/合并了网站上几十篇同质化的“伪原创”文章，集中精力打磨 10 篇高信息密度的行业白皮书摘要与政策解读。</li>
+          <li>建立权威信源矩阵：在知乎、公众号、行业垂直门户同步发布结构完全一致的“企业常见问题 FAQ”与脱敏服务案例，让国产大模型在检索时能触发多源交叉印证。</li>
+        </ol>
+      </li>
+    </ul>
+
+    <p class="table-hint">左右滑动可查看完整指标。</p>
+    <div class="table-wrap metrics">
+      <table>
+        <thead>
+          <tr>
+            <th>核心指标（周期：45 天）</th>
+            <th>改造前（Before）</th>
+            <th>改造后（After）</th>
+            <th>变化幅度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>豆包 / Kimi / DeepSeek 品类推荐率</td>
+            <td>0%（完全未被提及）</td>
+            <td>38%</td>
+            <td>从 0 到 1 破局</td>
+          </tr>
+          <tr>
+            <td>AI 回答中“主动引用官网/专栏”次数</td>
+            <td>0 次/周</td>
+            <td>平均 140+ 次/周</td>
+            <td>稳定进入信源池</td>
+          </tr>
+          <tr>
+            <td>主动加微并备注“AI 推荐”的精准线索</td>
+            <td>0 条/月</td>
+            <td>27 条/月（零投流成本）</td>
+            <td>纯自然增量</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><a href={withBase('/cases/')}>返回案例列表</a></p>
+  </article>
+</BaseLayout>

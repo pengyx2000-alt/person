@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '案例二：消费电子 / 硬件出海赛道',
+  author: { '@type': 'Person', name: AUTHOR },
+  inLanguage: 'zh-Hans',
+  description: '拆解 Anker 与普通白牌充电配件在 AI 推荐中的差异。',
+};
+---
+
+<BaseLayout
+  title="拆解案例二：消费电子 / 硬件出海赛道｜Showstopper"
+  description="拆解案例：Anker（安克）与普通白牌充电配件。记录参数结构化，以及权威评测信源如何影响 AI 推荐。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>案例二：消费电子 / 硬件出海赛道</h1>
+    <p class="meta">
+      <span>作者：{AUTHOR}</span>
+      <span>拆解对象：Anker（安克） vs 普通白牌充电配件</span>
+    </p>
+
+    <p>
+      如果你在 ChatGPT 或 Gemini 里提问“出差党最推荐的氮化镓充电器”，你会发现 Anker（安克）几乎霸榜了所有首选推荐位。为此，我专门逆向拆解了 Anker 在 AI 引擎里的引用路径。
+    </p>
+    <p>
+      测试发现，普通出海硬件品牌习惯把预算砸在亚马逊站内广告和 Instagram 网红摆拍上，但这些内容大模型根本“看不见”或“不信任”。而 Anker 在 GEO 层面做对了两件核心的事：
+    </p>
+    <ol class="steps">
+      <li>参数绝对结构化：它的官网和评测稿里，功率（W）、协议（PD3.1）、重量（g）和适用机型全部采用标准化的列表和表格呈现，极度契合 AI 提取事实的需求；</li>
+      <li>抢占权威评测信源：它的核心产品词与 The Verge、Wirecutter、Tom's Guide 等 AI 最信任的科技媒体深度绑定，形成了难以撼动的“交叉信源护城河”。</li>
+    </ol>
+    <p><a href={withBase('/cases/')}>返回案例列表</a></p>
+  </article>
+</BaseLayout>

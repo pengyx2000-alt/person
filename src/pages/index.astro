@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, EMAIL, SERVICE_CASES, TEARDOWN_CASES, X_HANDLE, X_URL, personJsonLd, withBase } from '../lib/site';
+
+const [leadCase, secondCase, ...otherCases] = TEARDOWN_CASES;
+---
+
+<BaseLayout
+  title="Showstopper｜GEO 作品站"
+  description="Showstopper 的 GEO 作品站。说明为什么传统 SEO 做不好 GEO，以及品牌方和独立开发者怎样让 AI 主动推荐自己。"
+  jsonLd={personJsonLd()}
+>
+  <section class="dispatch" aria-labelledby="home-title">
+    <div class="dispatch-lead">
+      <h1 id="home-title">为什么传统 SEO 做不好 GEO，<br />以及怎样让 AI 主动为你背书</h1>
+      <p class="context">你好，我是 {AUTHOR}，一名专注于 GEO（Generative Engine Optimization，生成式引擎优化）的实战派顾问。</p>
+      <div class="actions">
+        <a class="button ts-button" href={withBase('/cases/')}>查看案例</a>
+        <a class="button secondary" href={withBase('/contact/')}>联系我</a>
+      </div>
+    </div>
+    <aside class="dispatch-side" aria-label="继续阅读">
+      <article class="side-story">
+        <h2><a href={withBase('/cases/')}>案例</a></h2>
+      </article>
+      <article class="side-story">
+        <h2><a href={withBase('/process/')}>企业流程</a></h2>
+      </article>
+      <article class="side-story">
+        <h2><a href={withBase('/about/')}>现在能提供什么</a></h2>
+      </article>
+    </aside>
+  </section>
+
+  <section class="home-section" aria-labelledby="habit-title">
+    <h2 id="habit-title">先看清现在的搜索习惯</h2>
+    <p>你有没有发现，自己很久没有点开 Google 或百度的第二页了？</p>
+    <p>甚至在很多时候，连第一页都懒得翻了。</p>
+    <p>
+      想买一款降噪耳机、找一个好用的出海 SaaS 工具、或者调研某个行业的服务商——现在的标准动作已经变成了：打开 ChatGPT、Perplexity 或 Gemini，直接抛出你的具体需求，然后看着 AI 总结出来的那 1 到 3 个推荐名单，直接去官网下单。
+    </p>
+    <p>这就是正在发生的流量海啸：Zero-Click Search（零点击搜索）。</p>
+    <p>
+      在这个新世界里，有一个极其残酷的真相：哪怕你的传统 SEO 做到了行业第一，哪怕你的网站每天依然在更新几篇优质文章，只要 AI 的总结回答里没有提到你的名字，你的高净值流量就在静默蒸发。
+    </p>
+    <p>
+      今天这篇置顶长文，不讲虚头巴脑的头衔，只想用最短的时间告诉你三件事：为什么传统营销打法正在失效、我过去做对了什么，以及如果你是品牌方或独立开发者，怎么才能让 AI 主动为你背书。
+    </p>
+  </section>
+
+  <section class="home-section wide" aria-labelledby="compare-title">
+    <h2 id="compare-title">一、为什么你的传统 SEO 团队，做不好 GEO？</h2>
+    <p>
+      过去一年，我诊断过不少科技和出海品牌的流量结构。很多老板很困惑：“我们一年花了几十万做 SEO，关键词排名也不错，为什么问 ChatGPT 推荐行业 Top 3 时，出来的全是竞争对手？”
+    </p>
+    <p>原因很简单：底层游戏的规则彻底换了。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>传统 SEO（搜索引擎优化）</th>
+            <th>GEO（生成式引擎优化）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>讨好的对象</td>
+            <td>传统爬虫（Spider）</td>
+            <td>大语言模型（LLM）与 RAG 检索机制</td>
+          </tr>
+          <tr>
+            <td>核心指标</td>
+            <td>关键词排名、自然点击率（CTR）</td>
+            <td>引用率（Citation Rate）、模型占有率（Share of Model）</td>
+          </tr>
+          <tr>
+            <td>赢的逻辑</td>
+            <td>关键词密度、页面权重、外链堆砌</td>
+            <td>语义权威、结构化数据、全网信源交叉验证</td>
+          </tr>
+          <tr>
+            <td>最终结果</td>
+            <td>争取用户“点进来看一眼”</td>
+            <td>成为 AI 眼中唯一的“事实来源（Source of Truth）”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>传统 SEO 依然有用，它决定了爬虫能不能找到你；但 GEO 决定了 AI 愿不愿意信任你、并把你推荐给用户。</p>
+    <p>
+      大模型在生成答案时，不是在找“谁的网页里把关键词重复了 20 遍”，而是在通过 RAG（检索增强生成）评估：全网有哪些高权重的第三方信源在同时提到这个品牌？它的数据结构是不是足够清晰、没有歧义？它是否能直接回答用户的长尾痛点？
+    </p>
+    <p>如果你只懂堆砌文章和买外链，在 AI 眼里，你依然是个“透明人”。</p>
+  </section>
+
+  <section class="home-section" aria-labelledby="framework-title">
+    <h2 id="framework-title">二、我是怎么帮品牌抢占 AI“首选引用位”的？</h2>
+    <p>
+      在转型深耕 GEO 之前，我长期研究搜索算法变迁与内容增长。当大模型搜索开始普及后，我把所有的精力都投入到了拆解各大主流引擎（OpenAI、Google Gemini、Anthropic、Perplexity）的引用黑盒中。
+    </p>
+    <p>在实测了上百个核心品类词后，我沉淀出了一套可复制的 4 步 GEO 落地框架：</p>
+    <ol class="steps">
+      <li>
+        <strong>AI 可见度诊断（Share of Model Audit）</strong>
+        用自动化脚本和预设的高意图提示词矩阵，测试品牌在主流 AI 引擎中的真实推荐率、情感倾向（Sentiment）以及“是谁抢走了本该属于你的位置”。
+      </li>
+      <li>
+        <strong>语义实体对齐与结构化重构（Entity & Schema）</strong>
+        改造官网的底层数据标记（如 JSON-LD / Schema.org），把散落的营销话术重构为大模型最容易抓取的“问答对（FAQ）、数据表格、权威定义”，让 AI 零成本读懂你的核心业务边界。
+      </li>
+      <li>
+        <strong>第三方信源交叉验证（Citation Matrix）</strong>
+        AI 极其厌恶“王婆卖瓜”。你官网上说自己第一没用，必须在行业垂直媒体、GitHub/Reddit/知乎/X、权威评测榜单、维基/知识图谱中建立一致的语义锚点，触发模型的交叉信任机制。
+      </li>
+      <li>
+        <strong>持续的引用率监控与迭代</strong>
+        大模型的权重和检索源每隔几周就会微调。我们需要持续追踪引用链接的来源变化，动态补齐高权重信源的缺口。
+      </li>
+    </ol>
+    <p>
+      这套框架对应的拆解和服务记录，放在 <a href={withBase('/cases/')}>案例页</a>。企业项目怎么按顺序推进，见
+      <a href={withBase('/process/')}>企业 GEO 服务流程</a>。
+    </p>
+  </section>
+
+  <section class="home-section wide" aria-labelledby="cases-title">
+    <h2 id="cases-title">案例</h2>
+    <article class="case-lead">
+      <h3><a href={withBase(leadCase.href)}>{leadCase.title}</a></h3>
+      <p>拆解对象：{leadCase.subject}</p>
+      <p>{leadCase.summary}</p>
+    </article>
+    <article class="case-block">
+      <h3><a href={withBase(secondCase.href)}>{secondCase.title}</a></h3>
+      <p>拆解对象：{secondCase.subject}</p>
+      <p>{secondCase.summary}</p>
+    </article>
+    <div class="name-list">
+      {
+        otherCases.map((item) => (
+          <article class="case-block">
+            <h3><a href={withBase(item.href)}>{item.title}</a></h3>
+            <p>拆解对象：{item.subject}</p>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+      {
+        SERVICE_CASES.map((item) => (
+          <article class="case-block">
+            <h3><a href={withBase(item.href)}>{item.title}</a></h3>
+            <p>{item.subject}</p>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="process-title">
+    <h2 id="process-title">企业 GEO 服务流程</h2>
+    <p>
+      帮企业做 GEO，按下面 7 步推进：先弄清目标和客户问题，再诊断 AI 里现在怎么描述这家企业，然后改网站结构和内容，核对站外信源，最后按日期记录并决定下一轮改什么。
+    </p>
+    <ol class="steps">
+      <li>了解企业与目标</li>
+      <li>AI 可见度诊断</li>
+      <li>梳理客户问题</li>
+      <li>技术与结构</li>
+      <li>内容重构</li>
+      <li>可信度与站外信源</li>
+      <li>监测、记录与迭代</li>
+    </ol>
+    <p><a href={withBase('/process/')}>查看完整服务流程</a></p>
+  </section>
+
+  <section class="home-section" aria-labelledby="skills-title">
+    <h2 id="skills-title">我能做什么</h2>
+    <ul class="plain-list">
+      <li>把内容改成开头就有结论的写法</li>
+      <li>为常见问题设计问答页</li>
+      <li>检查页面能不能被抓取程序读到</li>
+      <li>整理作者、日期和来源</li>
+      <li>记录收录和 AI 提及</li>
+    </ul>
+    <p><a href={withBase('/skills/')}>查看技能说明</a></p>
+  </section>
+
+  <section class="home-section" aria-labelledby="offer-title">
+    <h2 id="offer-title">三、你能从我这里获得什么？</h2>
+    <p>无论你是出于好奇，还是正在为品牌的流量焦虑寻找破局点，希望这个账号能成为你了解 AI 搜索时代的实用窗口。</p>
+    <p>如果你选择关注我，我会在这里持续分享：</p>
+    <ul class="plain-list">
+      <li>各大 AI 引擎（ChatGPT / Gemini / Perplexity）RAG 机制更新的一手实测报告；</li>
+      <li>可直接复用的 GEO 内容重构模板、Schema 检查清单与提示词框架；</li>
+      <li>拆解海内外把 GEO 玩得最透的品牌案例与流量趋势。</li>
+    </ul>
+    <p>如果你是品牌方、出海团队或独立开发者，我目前提供：</p>
+    <ul class="plain-list">
+      <li>品牌 AI 搜索可见度深度诊断报告；</li>
+      <li>从 0 到 1 的 GEO 内容与信源体系重构顾问服务；</li>
+      <li>市场/内容团队的内部 GEO 实战培训。</li>
+    </ul>
+    <p>
+      想先看完整服务步骤，可以打开 <a href={withBase('/process/')}>企业 GEO 服务流程</a>。想直接联系，请到
+      <a href={withBase('/contact/')}>联系页</a>。
+    </p>
+    <p class="contact-line"><a href={`mailto:${EMAIL}`}>{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</a></p>
+    <p>X：<a href={X_URL}>{X_HANDLE}</a></p>
+  </section>
+</BaseLayout>

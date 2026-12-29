@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../lib/site';
+
+const steps = [
+  {
+    name: '了解企业与目标',
+    text: '先弄清企业卖什么、客户是谁、客户在做决定前会问什么，并确认这次要覆盖哪些 AI。',
+  },
+  {
+    name: 'AI 可见度诊断',
+    text: '用一组高意图问题去问这些 AI，记录品牌有没有出现、怎样被描述，以及出现了哪些竞争对手。',
+  },
+  {
+    name: '梳理客户问题',
+    text: '把客户会问的问题分类，并对应到网站上应该有的页面。',
+  },
+  {
+    name: '技术与结构',
+    text: '检查页面能否被抓取，整理结构化数据，并把参数、价格和适用对象改成文字、列表或表格。',
+  },
+  {
+    name: '内容重构',
+    text: '把服务页和介绍页改成开头先给结论，再用小标题、对比表和一问一答展开。',
+  },
+  {
+    name: '可信度与站外信源',
+    text: '补上企业或作者信息、更新日期和依据，并核对站外公开介绍是否一致。',
+  },
+  {
+    name: '监测、记录与迭代',
+    text: '用同一组问题再问一次并记下日期。没有结果就写尚未记录，再决定下一轮改什么。',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '企业 GEO 服务流程',
+  description: '从了解企业与目标，到诊断、内容重构、站外信源和按日期监测的企业 GEO 服务流程。',
+  inLanguage: 'zh-Hans',
+  author: {
+    '@type': 'Person',
+    name: AUTHOR,
+  },
+  step: steps.map((step, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: step.name,
+    text: step.text,
+  })),
+};
+---
+
+<BaseLayout
+  title="企业 GEO 服务流程｜Showstopper"
+  description="Showstopper 的企业 GEO 服务流程：了解目标、做 AI 可见度诊断、梳理客户问题、改技术和内容、核对站外信源，再按日期监测和迭代。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>企业 GEO 服务流程</h1>
+    <p class="lead">
+      帮企业做 GEO，按下面 7 步推进：先弄清目标和客户问题，再诊断 AI 里现在怎么描述这家企业，然后改网站结构和内容，核对站外信源，最后按日期记录并决定下一轮改什么。
+    </p>
+    <p>
+      目标写成可以核对的问题，比如“客户问某类产品推荐时，回答里有没有这家企业”，而不是先承诺一个增长数字。没有核对过的结果，不写成已经发生的成绩。
+    </p>
+    <p>
+      个人实践的三步说明见 <a href={withBase('/method/')}>我的方法</a>。拆解和服务记录见
+      <a href={withBase('/cases/')}>案例</a>。
+    </p>
+
+    <h2>七个步骤一览</h2>
+    <ol class="steps">
+      {steps.map((step) => <li>{step.name}：{step.text}</li>)}
+    </ol>
+  </article>
+
+  <div class="skill-list process-list">
+    <section class="card" aria-labelledby="step-1">
+      <h2 id="step-1">了解企业与目标</h2>
+      <p>先弄清企业卖什么、客户是谁、客户在做决定前会问什么。同时确认这次要覆盖哪些 AI，例如 ChatGPT、Perplexity、Gemini，或国内的豆包、Kimi、DeepSeek。</p>
+      <p>目标写成可以核对的问题，比如“客户问某类产品推荐时，回答里有没有这家企业”，而不是先承诺一个增长数字。</p>
+    </section>
+
+    <section class="card" aria-labelledby="step-2">
+      <h2 id="step-2">AI 可见度诊断</h2>
+      <p>用一组高意图问题去问这些 AI，记录三件事：品牌有没有出现、出现时是怎么被描述的、同一个问题里出现了哪些竞争对手。</p>
+      <p>同时看官网能不能被抓取，正文是不是直接写在页面里，品牌名称、介绍和产品信息在各处是否一致。诊断结束时，交付一份现状记录，写明查看日期和当时用的问题原文。</p>
+    </section>
+
+    <section class="card" aria-labelledby="step-3">
+      <h2 id="step-3">梳理客户问题</h2>
+      <p>把客户会问的问题分成几类：这是什么、哪家更好、和竞品有什么区别、适不适合某个场景、价格和条件是什么。</p>
+      <p>每一类对应到网站上应该有的页面，避免所有问题都挤在一篇泛泛的介绍里。</p>
+    </section>
+
+    <section class="card" aria-labelledby="step-4">
+      <h2 id="step-4">技术与结构</h2>
+      <p>检查页面是否能被搜索引擎和 AI 的抓取程序读到，重要内容是否藏在图片或打开后才加载的脚本里。</p>
+      <p>再整理结构化数据，让企业名称、产品、作者、日期和常见问题能被机器识别。参数、价格、适用对象尽量改成文字、列表或表格。</p>
+    </section>
+
+    <section class="card" aria-labelledby="step-5">
+      <h2 id="step-5">内容重构</h2>
+      <p>把服务页和介绍页改成开头先给结论，再用小标题展开。对比内容用表格写清差异。常见问题做成一问一答，答案短而明确。</p>
+      <p>案例页写清背景、做了什么、前后对比和数据来源。没有核对过的结果，不写成已经发生的成绩。</p>
+    </section>
+
+    <section class="card" aria-labelledby="step-6">
+      <h2 id="step-6">可信度与站外信源</h2>
+      <p>补上企业或作者信息、更新日期和依据。再检查官网以外的公开介绍，例如行业媒体、评测、GitHub、Reddit、知乎、X 和知识类页面，名称、业务和核心说法是否一致。</p>
+      <p>站外内容用来让 AI 能从多个来源看到同一件事，而不是只重复官网的宣传语。</p>
+    </section>
+
+    <section class="card" aria-labelledby="step-7">
+      <h2 id="step-7">监测、记录与迭代</h2>
+      <p>上线或改完后，用同一组问题再问一次，并记下日期。记录搜索是否收录、AI 有没有提到品牌、引用了哪些页面、描述是否准确。没有结果就写尚未记录。</p>
+      <p>然后根据缺口决定下一轮改页面、补内容，还是补站外信源。</p>
+    </section>
+  </div>
+
+  <article class="prose">
+    <h2>交付物</h2>
+    <ul class="plain-list">
+      <li>诊断记录：问题原文、出现情况、竞争对手、日期</li>
+      <li>改造清单：技术、结构、内容和站外信源分别改了什么</li>
+      <li>复盘记录：改造前后对比，只写实际查到的结果</li>
+    </ul>
+    <p>
+      如果要开始一次诊断或顾问合作，可以通过 <a href={withBase('/contact/')}>联系页</a> 找到我。
+    </p>
+  </article>
+</BaseLayout>

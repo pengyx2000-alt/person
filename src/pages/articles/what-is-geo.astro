@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'GEO 是什么',
+  author: {
+    '@type': 'Person',
+    name: AUTHOR,
+  },
+  datePublished: '2026-12-29',
+  inLanguage: 'zh-Hans',
+  description: 'GEO 是生成式引擎优化。它关心内容和网站能不能被找到、读懂，以及能不能被 AI 在回答问题时引用。',
+};
+---
+
+<BaseLayout
+  title="GEO 是什么｜Showstopper"
+  description="学习笔记：GEO 是生成式引擎优化，关注页面能否被找到、内容能否被读懂，以及 AI 回答问题时能否引用这些内容。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>GEO 是什么</h1>
+    <p class="meta">
+      <span>作者：{AUTHOR}</span>
+      <span>日期：2026-12-29</span>
+      <span>类型：说明文，不是案例结果</span>
+    </p>
+
+    <p>
+      GEO 是生成式引擎优化。它关心内容和网站能不能被搜索引擎找到，也关心 AI 在回答问题时能不能读懂并引用这些内容。
+    </p>
+
+    <h2>GEO 在处理什么问题</h2>
+    <p>
+      越来越多人会直接向 AI 提问，而不是只翻搜索结果列表。如果一个页面找不到，或者找到了却读不出清楚答案，它就很难被引用。
+    </p>
+    <p>所以 GEO 通常同时看三件事：页面能不能被发现，内容能不能被读懂，以及事后有没有被实际使用。</p>
+
+    <h2>它和普通网站建设有什么关系</h2>
+    <p>
+      GEO 并不从一句宣传语开始。它先要求页面本身可用：有清楚的标题，有能打开的链接，正文直接出现在页面里。这些基础做好之后，再去整理结论、问答和来源。
+    </p>
+
+    <h2>这篇笔记不证明什么</h2>
+    <p>
+      这篇文字只解释概念。若要看拆解和服务记录，请打开
+      <a href={withBase('/cases/')}>案例</a>。若要看具体步骤，请阅读
+      <a href={withBase('/method/')}>我的方法</a>。
+    </p>
+  </article>
+</BaseLayout>

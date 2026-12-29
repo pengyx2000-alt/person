@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '案例一：SaaS / 效率工具赛道',
+  author: { '@type': 'Person', name: AUTHOR },
+  inLanguage: 'zh-Hans',
+  description: '拆解 Notion 与某传统老牌笔记软件在传统搜索和 AI 推荐中的差异。',
+};
+---
+
+<BaseLayout
+  title="拆解案例一：SaaS / 效率工具赛道｜Showstopper"
+  description="拆解案例：Notion 与某传统老牌笔记软件。记录传统搜索排名、AI 推荐率和 Notion 的三个 GEO 动作。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>案例一：SaaS / 效率工具赛道</h1>
+    <p class="meta">
+      <span>作者：{AUTHOR}</span>
+      <span>拆解对象：Notion vs 某传统老牌笔记软件</span>
+    </p>
+
+    <p>
+      拿海外效率工具领域的 Notion 和一家传统老牌笔记软件做过一次完整的逆向拆解测试。在传统 Google 搜索里，那家老牌软件凭借十几年的域名权重依然排在首页；但在我用自动化脚本向 Perplexity 和 ChatGPT 发起的 50 个高意图提示词（如“适合小团队的轻量级知识库推荐”）中，Notion 的首选推荐率高达 82%，而那家老牌软件出现率不足 10%。
+    </p>
+    <p>拆解底层 RAG 引用链后我发现，Notion 赢在三个极其细节的 GEO 动作：</p>
+    <ol class="steps">
+      <li>它拥有海量的“应用场景化模板页”，每个页面都有极清晰的标题与结构化说明，大模型零成本就能提取；</li>
+      <li>在 Reddit、YouTube 评测以及 GitHub 等高权重第三方社区里，形成了极密集的语义共现（Mention Density）；</li>
+      <li>它把官网的营销黑话换成了最直白的“对比表格（vs 竞品）”，直接喂给了 AI 的对比推理机制。</li>
+    </ol>
+    <p><a href={withBase('/cases/')}>返回案例列表</a></p>
+  </article>
+</BaseLayout>

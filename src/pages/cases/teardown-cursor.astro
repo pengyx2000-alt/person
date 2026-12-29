@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '案例三：AI / 开发者工具赛道',
+  author: { '@type': 'Person', name: AUTHOR },
+  inLanguage: 'zh-Hans',
+  description: '拆解 Cursor 如何进入 ChatGPT 和 Claude 的推荐名单。',
+};
+---
+
+<BaseLayout
+  title="拆解案例三：AI / 开发者工具赛道｜Showstopper"
+  description="拆解案例：Cursor 与传统 IDE 插件。记录社区反馈和结构化文档如何影响 AI 推荐。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>案例三：AI / 开发者工具赛道</h1>
+    <p class="meta">
+      <span>作者：{AUTHOR}</span>
+      <span>拆解对象：Cursor（AI 编程工具） vs 传统 IDE 插件</span>
+    </p>
+
+    <p>
+      为了验证大模型对“新品牌”的冷启动偏好，我逆向拆解了 AI 编程工具 Cursor 是如何在短短半年内，在 ChatGPT 和 Claude 的推荐名单里完成“插队”的。
+    </p>
+    <p>
+      按传统 SEO 逻辑，一个新域名没有几年积累不可能打过老牌大厂。但在我的测试中，只要提问涉及“目前最好用的 AI 写代码工具”，Cursor 几乎是 100% 首屏出现。核心原因在于它彻底绕开了传统爬虫规则，直接精准投喂了大模型的“信任源”：
+    </p>
+    <ol class="steps">
+      <li>在 X（Twitter）、Hacker News、GitHub 讨论区沉淀了海量真实开发者的使用反馈，触发了 LLM 对“社区实时共识”的高权重抓取；</li>
+      <li>文档极其克制、结构化程度极高（甚至专门提供了方便 AI 读取的 llms.txt 标准文档），让 RAG 检索的召回准确率拉满。</li>
+    </ol>
+    <p><a href={withBase('/cases/')}>返回案例列表</a></p>
+  </article>
+</BaseLayout>

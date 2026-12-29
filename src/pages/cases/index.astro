@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SERVICE_CASES, TEARDOWN_CASES, withBase } from '../../lib/site';
+
+const [lead, second, ...otherTeardowns] = TEARDOWN_CASES;
+const [leadService, ...otherServices] = SERVICE_CASES;
+---
+
+<BaseLayout
+  title="案例｜Showstopper"
+  description="Showstopper 的 GEO 案例，分成拆解案例和服务案例。拆解案例看品牌为什么会被 AI 推荐，服务案例记录改造动作和前后指标。"
+>
+  <section class="page-intro wide">
+    <h1>案例</h1>
+    <p class="lead">案例分成两组：拆解案例看别人为什么会被 AI 推荐，服务案例记录一次改造做了什么、前后指标如何变化。</p>
+  </section>
+
+  <section class="section wide" aria-labelledby="teardown-heading">
+    <h2 id="teardown-heading">拆解案例</h2>
+    <article class="case-lead">
+      <h3><a href={withBase(lead.href)}>{lead.title}</a></h3>
+      <p>拆解对象：{lead.subject}</p>
+      <p>{lead.summary}</p>
+    </article>
+    <article class="case-block">
+      <h3><a href={withBase(second.href)}>{second.title}</a></h3>
+      <p>拆解对象：{second.subject}</p>
+      <p>{second.summary}</p>
+    </article>
+    <div class="name-list">
+      {
+        otherTeardowns.map((item) => (
+          <article class="case-block">
+            <h3><a href={withBase(item.href)}>{item.title}</a></h3>
+            <p>拆解对象：{item.subject}</p>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wide" aria-labelledby="service-heading">
+    <h2 id="service-heading">服务案例</h2>
+    <article class="case-lead">
+      <h3><a href={withBase(leadService.href)}>{leadService.title}</a></h3>
+      <p>{leadService.subject}</p>
+      <p>{leadService.summary}</p>
+    </article>
+    <div class="name-list">
+      {
+        otherServices.map((item) => (
+          <article class="case-block">
+            <h3><a href={withBase(item.href)}>{item.title}</a></h3>
+            <p>{item.subject}</p>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

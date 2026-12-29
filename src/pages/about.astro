@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { AUTHOR, EMAIL, X_HANDLE, X_URL, personJsonLd, withBase } from '../lib/site';
+---
+
+<BaseLayout
+  title="关于我｜Showstopper"
+  description="Showstopper 是一名专注于 GEO 的实战派顾问。这里介绍背景、网站用途、目前提供的服务，以及邮箱和 X 账号。"
+  jsonLd={personJsonLd()}
+>
+  <article class="prose">
+    <h1>关于我</h1>
+    <p class="lead">我是 {AUTHOR}，一名专注于 GEO（Generative Engine Optimization，生成式引擎优化）的实战派顾问。</p>
+    <p>
+      在转向 GEO 之前，我长期研究搜索算法变迁与内容增长。大模型搜索开始普及后，我把精力放在拆解 OpenAI、Google Gemini、Anthropic、Perplexity 的引用方式上。
+    </p>
+    <p>
+      这个网站用来说明三件事：为什么传统营销打法正在失效、我过去做对了什么，以及品牌方或独立开发者怎样让 AI 主动推荐自己。
+    </p>
+
+    <h2>我目前可以提供</h2>
+    <ul class="plain-list">
+      <li>品牌 AI 搜索可见度诊断报告</li>
+      <li>从 0 到 1 的 GEO 内容与信源体系重构顾问服务</li>
+      <li>市场和内容团队的内部 GEO 实战培训</li>
+    </ul>
+    <p>
+      服务怎么推进，见 <a href={withBase('/process/')}>企业 GEO 服务流程</a>。相关拆解和服务记录，见
+      <a href={withBase('/cases/')}>案例</a>。
+    </p>
+
+    <h2>联系方式</h2>
+    <ul class="plain-list">
+      <li>邮箱：<a href={`mailto:${EMAIL}`}>{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</a></li>
+      <li>X：<a href={X_URL}>{X_HANDLE}</a>，链接 <a href={X_URL}>https://x.com/<wbr />ekkosilly</a></li>
+      <li>网站地址：<Placeholder /></li>
+    </ul>
+  </article>
+</BaseLayout>

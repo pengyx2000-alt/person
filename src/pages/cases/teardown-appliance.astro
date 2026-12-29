@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '案例四：国内高客单服务 / 新消费赛道',
+  author: { '@type': 'Person', name: AUTHOR },
+  inLanguage: 'zh-Hans',
+  description: '拆解国内洗地机推荐中，投流品牌与公开评测品牌在 AI 回答里的差异。',
+};
+---
+
+<BaseLayout
+  title="拆解案例四：国内高客单服务 / 新消费赛道｜Showstopper"
+  description="拆解案例：国内洗地机推荐。记录豆包、Kimi、元宝和 DeepSeek 盲测中，投流品牌与公开评测品牌的差异。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>案例四：国内高客单服务 / 新消费赛道</h1>
+    <p class="meta">
+      <span>作者：{AUTHOR}</span>
+      <span>拆解对象：国内某头部智能家电</span>
+    </p>
+
+    <p>
+      很多人以为 GEO 只是出海品牌的事，其实国内的豆包、Kimi、元宝和 DeepSeek 正在重塑本地消费决策。最近我针对国内“3000元以内最值得买的洗地机”做了 30 组提示词的盲测。
+    </p>
+    <p>
+      结果非常反直觉：在某音上投流最猛、直播间喊得最响的某网红品牌，在 AI 的客观推荐中几乎“隐身”；反而是某注重知乎长文评测、B站硬核拆机和参数表公开透明的头部品牌，稳稳占据了 70% 以上的首选推荐位。
+    </p>
+    <p><a href={withBase('/cases/')}>返回案例列表</a></p>
+  </article>
+</BaseLayout>

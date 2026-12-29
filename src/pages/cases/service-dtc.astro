@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '案例二：跨境 DTC 独立站（户外储能电源）—— 突破“参数提取盲区”',
+  author: { '@type': 'Person', name: AUTHOR },
+  inLanguage: 'zh-Hans',
+  description: '服务案例：跨境 DTC 户外储能电源独立站，记录参数改造和 60 天前后指标。',
+};
+---
+
+<BaseLayout
+  title="服务案例二：跨境 DTC 独立站｜Showstopper"
+  description="服务案例：跨境 DTC 户外储能电源。记录参数从海报长图改为文本和 Product Schema，以及 60 天前后的引用率、情感倾向和订单变化。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>案例二：跨境 DTC 独立站（户外储能电源）—— 突破“参数提取盲区”</h1>
+    <p class="meta"><span>作者：{AUTHOR}</span></p>
+
+    <ul class="plain-list">
+      <li>业务背景：亚马逊站内广告烧钱严重，希望通过独立站承接自然搜索流量，但发现年轻用户越来越习惯直接问 Gemini 和 Perplexity “露营买哪款户外电源”。</li>
+      <li>
+        核心动作：
+        <ol class="steps">
+          <li>消除“图片文字盲区”：改造前，该品牌的核心参数（电池容量 Wh、输出功率 W、重量、充电时长）全做在精美的海报长图里，大模型根本读不到。改造后全部改为标准化文本参数表 + JSON-LD Product Schema。</li>
+          <li>重构场景化问答：针对长尾痛点（如“能带动 1500W 电磁炉多久？”），补充了直接给出计算结果的短段落，迎合 RAG 的片段召回偏好。</li>
+          <li>联动 5 家垂直科技评测博客发布带实测数据的横评稿件。</li>
+        </ol>
+      </li>
+    </ul>
+
+    <p class="table-hint">左右滑动可查看完整指标。</p>
+    <div class="table-wrap metrics">
+      <table>
+        <thead>
+          <tr>
+            <th>核心指标（周期：60 天）</th>
+            <th>改造前（Before）</th>
+            <th>改造后（After）</th>
+            <th>变化幅度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>长尾场景词引用率（Citation Rate）</td>
+            <td>9%</td>
+            <td>61%</td>
+            <td>提升近 6.8 倍</td>
+          </tr>
+          <tr>
+            <td>品牌词在 AI 回答中的正面情感倾向</td>
+            <td>65%（常漏掉快充优势）</td>
+            <td>94%（核心卖点准确召回）</td>
+            <td>+29 个百分点</td>
+          </tr>
+          <tr>
+            <td>独立站 AI 来源自然订单（GMV）</td>
+            <td>$3,200/月</td>
+            <td>$24,500/月</td>
+            <td>增长 6.6 倍</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><a href={withBase('/cases/')}>返回案例列表</a></p>
+  </article>
+</BaseLayout>

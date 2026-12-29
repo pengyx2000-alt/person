@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+---
+
+<BaseLayout
+  title="技能｜Showstopper"
+  description="Showstopper 正在练习的五项 GEO 技能：改写内容结构、设计问答页、检查抓取可读性、整理作者与来源，以及记录收录和引用。"
+>
+  <article class="prose">
+    <h1>我能做什么</h1>
+    <p class="lead">
+      下面五项对应首页列出的能力。每一项都写成可以检查的做法，方便你判断我具体会处理什么。
+    </p>
+  </article>
+
+  <div class="skill-list">
+    <section class="card" aria-labelledby="skill-1">
+      <h2 id="skill-1">把内容改成开头就有结论的写法</h2>
+      <p>把一篇内容改成开头就有结论、结构清楚、方便 AI 摘取的写法。</p>
+      <ul class="plain-list">
+        <li>开头先给出能单独成立的结论，不把答案藏到文末。</li>
+        <li>再用小标题展开原因、步骤和限制。</li>
+        <li>一段只讲一件事，减少需要前后对照才能读懂的句子。</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="skill-2">
+      <h2 id="skill-2">为常见问题设计问答页</h2>
+      <p>为常见问题设计问答页，让答案短、明确、能单独成立。</p>
+      <ul class="plain-list">
+        <li>一个问题对应一个明确答案。</li>
+        <li>答案尽量短，并且不依赖上一题才能看懂。</li>
+        <li>本站的 <a href={withBase('/faq/')}>常见问题</a> 就是按这个方式写的。</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="skill-3">
+      <h2 id="skill-3">检查页面能不能被抓取程序读到</h2>
+      <p>检查页面能不能被搜索引擎和 AI 的抓取程序读到。</p>
+      <ul class="plain-list">
+        <li>确认正文直接出现在 HTML 里，而不是打开页面后才加载出来。</li>
+        <li>确认每页有独立标题、描述和清楚的标题层级。</li>
+        <li>确认页面之间有内部链接，并准备站点地图。</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="skill-4">
+      <h2 id="skill-4">整理作者、日期和来源</h2>
+      <p>整理作者、日期和来源，让内容看起来更可信。</p>
+      <ul class="plain-list">
+        <li>页面写明作者是 Showstopper。</li>
+        <li>文章标明写作日期和内容性质，例如学习笔记。</li>
+        <li>还不知道的来源、账号或结果，会标明待填写，不补虚构信息。</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="skill-5">
+      <h2 id="skill-5">记录收录和 AI 提及</h2>
+      <p>记录一个页面有没有被搜索收录，以及有没有被 AI 提到。</p>
+      <ul class="plain-list">
+        <li>记录时写明查看日期和查看方式。</li>
+        <li>只写实际查到的结果。</li>
+        <li>还没查看时，就写尚未记录，不写估计数字。</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="section">
+    <h2>这些技能用在哪里</h2>
+    <p>
+      你可以在 <a href={withBase('/cases/')}>案例</a> 里看到这些做法如何出现在拆解和服务记录中，也可以先读
+      <a href={withBase('/method/')}>我的方法</a> 和
+      <a href={withBase('/process/')}>企业 GEO 服务流程</a>。
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { AUTHOR, EMAIL, X_HANDLE, X_URL, withBase } from '../lib/site';
+
+const faqs = [
+  {
+    q: 'GEO 是什么？',
+    a: 'GEO 是生成式引擎优化。它关心内容和网站能不能被搜索引擎找到，也关心 AI 在回答问题时能不能读懂并引用这些内容。',
+  },
+  {
+    q: '这个网站是谁的？',
+    a: '这个网站属于 Showstopper。Showstopper 是一名专注于 GEO 的实战派顾问，这个网站用来说明方法、流程、案例和服务。',
+  },
+  {
+    q: 'Showstopper 现在提供什么？',
+    a: '目前提供品牌 AI 搜索可见度诊断报告、从 0 到 1 的 GEO 内容与信源体系重构顾问服务，以及市场和内容团队的内部 GEO 实战培训。',
+  },
+  {
+    q: '案例分成哪两类？',
+    a: '案例分成拆解案例和服务案例。拆解案例看品牌为什么会被 AI 推荐，服务案例记录改造动作和前后指标。',
+  },
+  {
+    q: '为什么有些地方写着待填写？',
+    a: '因为这些信息还没有确认，例如正式网站地址。邮箱和 X 账号已经填写，不会再标成待填写。',
+  },
+  {
+    q: '这个站用什么搭建？',
+    a: '这个站使用 Astro 生成静态 HTML，并准备发布到 GitHub Pages。正文直接写在页面里，不依赖打开后才加载的脚本。',
+  },
+  {
+    q: '怎样联系 Showstopper？',
+    a: `可以通过邮箱 ${EMAIL}，或 X 账号 ${X_HANDLE} 联系。`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="常见问题｜Showstopper"
+  description="关于 Showstopper、GEO 服务、案例分类和联系方式的常见问题。正式网站地址尚未发布。"
+  jsonLd={jsonLd}
+>
+  <section class="page-intro">
+    <h1>常见问题</h1>
+    <p class="lead">下面每条都是一问一答。答案尽量短，并且可以单独阅读。</p>
+  </section>
+
+  <div class="faq-list">
+    {
+      faqs.map((item) => (
+        <article class="faq-item">
+          <h2>{item.q}</h2>
+          <p>{item.a}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="section">
+    <h2>还想继续看什么</h2>
+    <p>
+      可以阅读 <a href={withBase('/about/')}>关于我</a>、
+      <a href={withBase('/process/')}>企业 GEO 服务流程</a>、
+      <a href={withBase('/cases/')}>案例</a>，或前往
+      <a href={withBase('/contact/')}>联系页</a>。
+    </p>
+    <p>
+      作者：{AUTHOR}。邮箱：<a href={`mailto:${EMAIL}`}>{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</a>。X：
+      <a href={X_URL}>{X_HANDLE}</a>。网站地址：<Placeholder />
+    </p>
+  </section>
+</BaseLayout>

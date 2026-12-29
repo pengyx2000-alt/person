@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/site';
+---
+
+<BaseLayout
+  title="文章｜Showstopper"
+  description="Showstopper 的 GEO 学习笔记。这里的文章是说明文，用来解释概念和写法，不是案例结果。"
+>
+  <section class="page-intro">
+    <h1>文章</h1>
+    <p class="lead">下面两篇是学习笔记和说明文，用来解释 GEO 和写法。它们不是案例结果，也不包含收录或引用数字。</p>
+  </section>
+
+  <div class="article-list">
+    <article class="case-lead">
+      <h2><a href={withBase('/articles/what-is-geo/')}>GEO 是什么</a></h2>
+      <p>说明 GEO 关注什么，以及它和“先让页面能被找到、再让内容能被读懂”的关系。</p>
+    </article>
+    <article class="case-block">
+      <h2><a href={withBase('/articles/write-for-extraction/')}>怎样把内容写成方便摘取的样子</a></h2>
+      <p>说明为什么要先给结论，以及问答、小标题和来源信息怎样帮助摘取。</p>
+    </article>
+  </div>
+</BaseLayout>

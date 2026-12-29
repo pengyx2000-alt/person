@@ -1,0 +1,53 @@
+---
+import { AUTHOR, NAV, isCurrentPath, withBase } from '../lib/site';
+
+const currentPath = Astro.url.pathname;
+const leftNav = NAV.slice(0, 4);
+const rightNav = NAV.slice(4);
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <nav class="nav nav-left" aria-label="主要导航前半">
+      {
+        leftNav.map((item) => (
+          <a
+            href={withBase(item.href)}
+            rel={item.href === '/' ? 'home' : undefined}
+            aria-current={isCurrentPath(currentPath, item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="brand" href={withBase('/')}>{AUTHOR}</a>
+    <nav class="nav nav-right" aria-label="主要导航后半">
+      {
+        rightNav.map((item, index) => (
+          <a
+            href={withBase(item.href)}
+            data-ts-keep={index === rightNav.length - 1 ? true : undefined}
+            aria-current={isCurrentPath(currentPath, item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <nav class="nav nav-fold" data-ts-menu="菜单" aria-label="主要导航">
+      {
+        NAV.map((item, index) => (
+          <a
+            href={withBase(item.href)}
+            rel={item.href === '/' ? 'home' : undefined}
+            data-ts-keep={index === NAV.length - 1 ? true : undefined}
+            aria-current={isCurrentPath(currentPath, item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

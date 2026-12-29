@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '怎样把内容写成方便摘取的样子',
+  author: {
+    '@type': 'Person',
+    name: AUTHOR,
+  },
+  datePublished: '2026-12-29',
+  inLanguage: 'zh-Hans',
+  description: '方便摘取的内容会先给出能单独成立的结论，再用小标题展开，并把问答写短、写明确。',
+};
+---
+
+<BaseLayout
+  title="怎样把内容写成方便摘取的样子｜Showstopper"
+  description="学习笔记：方便 AI 和读者摘取的内容，会先给出能单独成立的结论，再用小标题和短问答展开。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>怎样把内容写成方便摘取的样子</h1>
+    <p class="meta">
+      <span>作者：{AUTHOR}</span>
+      <span>日期：2026-12-29</span>
+      <span>类型：说明文，不是案例结果</span>
+    </p>
+
+    <p>方便摘取的内容会先给出能单独成立的结论，再用小标题展开，并把问答写短、写明确。</p>
+
+    <h2>先把答案放在前面</h2>
+    <p>
+      如果关键结论藏在很长的铺垫后面，读者和摘取程序都要先猜这段话在回答什么。开头先写结论，后面再解释原因和限制，会更容易被单独引用。
+    </p>
+
+    <h2>用小标题把问题拆开</h2>
+    <p>
+      小标题最好本身就像一个问题或一个判断，例如“GEO 在处理什么问题”。这样每一节都可以单独阅读，不必依赖整篇文章的语气。
+    </p>
+
+    <h2>问答要短，并且能单独成立</h2>
+    <p>
+      常见问题适合一问一答。答案里尽量直接给出判断，少用“如上所述”“见前文”这类必须回到上下文才能懂的说法。本站的
+      <a href={withBase('/faq/')}>常见问题</a> 按这个方式编写。
+    </p>
+
+    <h2>写清作者，也写清还不知道的事</h2>
+    <p>
+      作者、日期和来源能帮助判断内容从哪里来。如果某项事实还没确认，直接写待填写，比补一个看起来完整、其实无法核对的细节更稳妥。
+    </p>
+
+    <h2>这篇笔记不证明什么</h2>
+    <p>
+      这篇文字只说明写法。相关拆解和服务记录见
+      <a href={withBase('/cases/')}>案例</a>，概念说明见
+      <a href={withBase('/articles/what-is-geo/')}>GEO 是什么</a>。
+    </p>
+  </article>
+</BaseLayout>

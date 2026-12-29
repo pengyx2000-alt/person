@@ -1,0 +1,16 @@
+---
+import { AUTHOR, NAV, withBase } from '../lib/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 {AUTHOR}</p>
+    <nav class="footer-nav" aria-label="页脚导航">
+      {
+        NAV.map((item) => (
+          <a href={withBase(item.href)}>{item.label}</a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>

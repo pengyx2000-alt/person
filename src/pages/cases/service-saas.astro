@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR, withBase } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '案例一：出海 B2B SaaS（客服自动化工具）—— 抢占高意图对比词',
+  author: { '@type': 'Person', name: AUTHOR },
+  inLanguage: 'zh-Hans',
+  description: '服务案例：出海 B2B SaaS 客服自动化工具，记录改造动作和 90 天前后指标。',
+};
+---
+
+<BaseLayout
+  title="服务案例一：出海 B2B SaaS｜Showstopper"
+  description="服务案例：出海 B2B SaaS 客服自动化工具。记录 llms.txt、对比矩阵页、站外评测，以及 90 天前后的推荐率、引荐流量和转化率。"
+  jsonLd={jsonLd}
+>
+  <article class="prose">
+    <h1>案例一：出海 B2B SaaS（客服自动化工具）—— 抢占高意图对比词</h1>
+    <p class="meta"><span>作者：{AUTHOR}</span></p>
+
+    <ul class="plain-list">
+      <li>业务背景：客单价较高（$299/月起），传统 Google SEO 做得不错，但在 ChatGPT 和 Perplexity 的推荐名单里长期“隐身”。</li>
+      <li>
+        核心动作：
+        <ol class="steps">
+          <li>部署根目录 llms.txt 与 llms-full.txt，把散落的 API 文档和定价页打包成纯 Markdown 索引。</li>
+          <li>将官网原本模糊的营销页重构为 15 篇“对比矩阵页（本品 vs 竞品）”，加入清晰的 HTML 表格和 FAQPage Schema 标记。</li>
+          <li>在 Reddit 相关 Subreddit、G2 和 Capterra 补充了带有核心功能参数的用户真实评测，建立跨平台信源交叉验证。</li>
+        </ol>
+      </li>
+    </ul>
+
+    <p class="table-hint">左右滑动可查看完整指标。</p>
+    <div class="table-wrap metrics">
+      <table>
+        <thead>
+          <tr>
+            <th>核心指标（周期：90 天）</th>
+            <th>改造前（Before）</th>
+            <th>改造后（After）</th>
+            <th>变化幅度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ChatGPT / Perplexity 核心品类词首屏推荐率</td>
+            <td>4%</td>
+            <td>52%</td>
+            <td>+48 个百分点</td>
+          </tr>
+          <tr>
+            <td>AI 引擎引荐流量（Referral Traffic）</td>
+            <td>约 180 次/月</td>
+            <td>1,940 次/月</td>
+            <td>增长 9.7 倍</td>
+          </tr>
+          <tr>
+            <td>来自 AI 渠道的 Demo 预约转化率</td>
+            <td>1.2%</td>
+            <td>6.8%</td>
+            <td>显著高于传统搜索</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>关键洞察：AI 渠道来的流量虽然绝对值不如传统 SEO 大，但因为用户在提问时已经完成了初步筛选，购买意图极强，成交周期缩短了近一半。</p>
+    <p><a href={withBase('/cases/')}>返回案例列表</a></p>
+  </article>
+</BaseLayout>

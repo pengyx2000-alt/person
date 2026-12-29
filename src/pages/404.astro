@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+---
+
+<BaseLayout
+  title="页面不存在｜Showstopper"
+  description="没有找到这个页面。你可以回到 Showstopper 的 GEO 作品站首页，或打开案例与常见问题。"
+>
+  <article class="prose">
+    <h1>没有找到这个页面</h1>
+    <p>这个地址没有对应内容。你可以回到首页，或从下面的入口继续浏览。</p>
+    <ul class="plain-list">
+      <li><a href={withBase('/')}>首页</a></li>
+      <li><a href={withBase('/cases/')}>案例</a></li>
+      <li><a href={withBase('/process/')}>企业 GEO 服务流程</a></li>
+      <li><a href={withBase('/faq/')}>常见问题</a></li>
+    </ul>
+  </article>
+</BaseLayout>
